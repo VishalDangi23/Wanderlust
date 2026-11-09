@@ -1,0 +1,119 @@
+body{
+    background-color:white;
+    color: black;
+    font-family: "Plus Jakarta Sans", sans-serif !important;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+
+}
+.container{
+    flex: 1;
+}
+.navbar{
+    height: 5.5rem;
+}
+.navbar-brand{
+    color: #fe424d;
+    font-size: 2rem;
+
+}
+
+.nav-link{
+    color: black;
+}
+.f-info-links a{
+    text-decoration: none;
+    color: black;
+}
+.f-info-links a:hover{
+    text-decoration: underline;
+}
+.f-info-socials i{
+    font-size: 1.1rem;
+    margin:0 0.5rem 0 0.5rem;
+}
+
+.f-info-name{
+    width: 100%;
+    text-align: center;
+}
+.f-info{
+    height: 7rem;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    align-content:space-evenly;
+    background-color: rgb(227, 226, 226);
+}
+.card-body p{
+    color: black;
+}
+.listing-link{
+    text-decoration: none !important;
+}
+.listing-card{
+    border: none !important;
+    margin-bottom: 1rem !important;
+}
+.card-img-top{
+    border: none !important;
+    border-radius: 1rem !important;
+    width: 100% !important;
+    object-fit: cover !important;
+}
+.card-text{
+    padding: 0px !important;
+    font-weight: 400 !important;
+}
+.card-img-overlay{
+    opacity: 0;
+}
+.card-img-overlay:hover{
+    background-color: white;
+    opacity: 0.2;
+}
+.form-label{
+    color: black;
+}
+.form-control{
+    background-color: white;
+    color: black;
+}
+
+/* new page */
+.add-btn{
+    background-color: #fe424d; 
+}
+
+/* show lsiting */
+.show-img{
+    height: 50vh !important;
+    border: none !important;
+}
+.show-card{
+    background-color: white;
+    margin-bottom: 1rem !important;
+}
+.btns{
+    display: flex;
+}
+.card-body{
+    padding: 0.2rem 0 0 0 !important;
+}
+.edit-btn{
+    background-color: #fe424d; 
+}
+.btn-outline{
+    color: black;
+}
+.oldListingImage{
+    border-radius: 0.5rem;
+    height: 10rem;
+    width: 15rem;
+
+}
+#map{
+    height: 400px;
+    width: 80vh;
+}

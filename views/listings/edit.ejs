@@ -1,0 +1,63 @@
+<% layout('/layouts/boilerplate') %>
+
+    <body>
+        <br>
+        <form method="post" action="/listings/<%= listing._id %>?_method=PUT" data-bs-validate="valid" novalidate
+            enctype="multipart/form-data">
+            <!-- Title:<input type="text" name="listing[title]" value="<%= listing.title %>"><br><br>
+        Description: <textarea type="text" name="listing[description]" rows="5" cols="30"><%= listing.description %></textarea><br><br>
+        Image: <input type="text" name="listing[image]" value="<%= listing.image %>"> <br><br>
+        Price: <input type="number" name="listing[price]" value="<%= listing.price %>"> <br><br>
+        Location: <input type="text" name="listing[location]" value="<%= listing.location %>"> <br><br>
+        Country: <input type="text" name="listing[country]" value="<%= listing.country %>"> <br> <br>
+        <button>Edit</button> -->
+
+            <div class="row">
+                <div class="col-8 offset-2">
+                    <h2>Edit your listing</h2>
+                    <div>
+                        <label for="title" class="form-label">Title</label>
+                        <input type="text" required name="listing[title]" class="form-control"
+                            value="<%= listing.title %>">
+                        <div class="invalid-feedback">Title should be valid</div><br>
+                    </div>
+                    <div>
+                        <label for="description" class="form-label">Description</label>
+                        <textarea type="text" required name="listing[description]"
+                            class="form-control"><%= listing.description %></textarea>
+                        <div class="invalid-feedback">Description should be valid</div><br>
+                    </div>
+                    <label class="form-label">Old Listing Image</label><br>
+                    <div >
+                        <img src="<%= originalImageUrl %>" class="oldListingImage">
+                    </div><br>
+                    <div>
+                        <label for="image" class="form-label">Upload New Image</label>
+                        <input type="file" name="listing[image]" class="form-control"><br>
+                    </div>
+                    <div class="row">
+                        <div class="md:col-4">
+                            <label for="price" class="form-label">Price</label>
+                            <input type="number" required name="listing[price]" class="form-control"
+                                value="<%= listing.price %>">
+                            <div class="invalid-feedback">Price should be valid</div><br>
+                        </div>
+                        <div class="md:col-8">
+                            <label for="country" class="form-label">Country</label>
+                            <input type="text" required name="listing[country]" class="form-control"
+                                value="<%= listing.country %>">
+                            <div class="invalid-feedback">Country name should be vaid</div><br>
+                        </div>
+                    </div>
+                    <div>
+                        <label for="location" class="form-label">Location</label>
+                        <input type="text" required name="listing[location]" class="form-control"
+                            value="<%= listing.location %>">
+                        <div class="invalid-feedback">Address should be valid</div><br>
+                    </div>
+                    <button class="btn edit-btn">Edit</button>
+                </div>
+            </div>
+            <br><br>
+        </form>
+    </body>

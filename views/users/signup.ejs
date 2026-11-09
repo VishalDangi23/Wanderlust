@@ -1,0 +1,27 @@
+<% layout('/layouts/boilerplate') %>
+<body>
+    <form method="post" action="/signup" data-bs-validate="valid" novalidate>
+    <div class="row">
+        <div class="col-6 offset-3 mt-3">
+            <h2>Signup in Wanderlust</h2>
+            <div>
+                <label for="username" class="form-label">Username</label>
+                <input type="text" name="username" class="form-control" required>
+                <div class="invalid-feedback">Username should be valid</div>
+                <div class="valid-feedback">Perfect username</div><br>
+            </div>
+            <div>
+                <label for="email" class="form-label">Email</label>
+                <input type="email" name="email" class="form-control" required>
+                <div class="invalid-feedback">Email should be valid</div><br>
+            </div>
+            <div>
+                <label for="password" class="form-label">Password</label>
+                <input type="password" name="password" class="form-control" required>
+                <div class="invalid-feedback">Password should be strong</div>
+            </div>
+            <button class="btn-solid theme-success mt-4">Signup</button>
+        </div>
+    </div>
+    </form>
+</body>
