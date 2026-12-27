@@ -22,6 +22,19 @@
             <label for="image" class="form-label">Upload Image</label>
             <input type="file" name="listing[image]" class="form-control">
           </div><br>
+          <div>
+            <label for="category" class="form-label" >listing category:</label>
+            <select name="listing[category]" id="category" class="form-control" required>
+              <option value="" disabled selected>Select category</option>
+              <option value="Mountains">Mountains</option>
+              <option value="Castles">Castles</option>
+              <option value="Amazing Pools">Amazing Pools</option>
+              <option value="Camping">Camping</option>
+              <option value="Farms">Farms</option>
+              <option value="Iconic Cities">Iconic Cities</option>
+              <option value="Arctic">Arctic</option>
+            </select>
+          </div><br>
           <div class="row">
             <div class="md:col-4">
               <label for="price" class="form-label">Price</label>

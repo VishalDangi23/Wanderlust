@@ -3,7 +3,7 @@ const router = express.Router();
 const Listing = require('../models/listing.js');
 const wrapAsync = require("../utils/wrapAsync.js");
 const { loggedIn, isOwner, validateListing, } = require('../middleware.js');
-const listingContoller = require("../controllers/listings.js");
+const listingController = require("../controllers/listings.js");
 const multer = require('multer');
 const { storage } = require("../cloudConfig.js");
 const upload = multer({ storage });
@@ -11,32 +11,32 @@ const upload = multer({ storage });
 router
   .route("/")
   //index route
-  .get(wrapAsync(listingContoller.index))
+  .get(wrapAsync(listingController.index))
   //post route to add new listing(create route) 
   .post(
     loggedIn,
     upload.single('listing[image]'),
     validateListing,
-    wrapAsync(listingContoller.createListing));
+    wrapAsync(listingController.createListing));
 
 
 //form to create new listing
-router.get("/new", loggedIn, listingContoller.newListing);
+router.get("/new", loggedIn, listingController.newListing);
 
 router
   .route("/:id")
   //show a listing
-  .get(wrapAsync(listingContoller.showListing))
+  .get(wrapAsync(listingController.showListing))
   //put route to update listing 
   .put(loggedIn,
     isOwner,
     upload.single('listing[image]'),
     validateListing,
-    wrapAsync(listingContoller.updateListing))
+    wrapAsync(listingController.updateListing))
   //delete
-  .delete(loggedIn, isOwner, wrapAsync(listingContoller.deleteListing));
+  .delete(loggedIn, isOwner, wrapAsync(listingController.deleteListing));
 
 //render edit form
-router.get("/:id/edit", loggedIn, isOwner, wrapAsync(listingContoller.renderEditForm));
-
+router.get("/:id/edit", loggedIn, isOwner, wrapAsync(listingController.renderEditForm));
+router.get("/Category/:cate", listingController.renderCategory);
 module.exports = router;

@@ -8,9 +8,9 @@
     .filter{
         margin-top: 2rem;
         margin-right: 3rem;
-        opacity: 0.7;
+        opacity: 0.8;
         font-size: 0.8rem;
-
+        transition:transform 0.2 ease;
     }
     .filter div {
         text-align: center;
@@ -36,45 +36,69 @@
     .tax-info{
         display: none;
     }
-
+    .filter a{
+        color:black;
+    }
+    .clickFilter{
+      transform: scale(1.1);
+      opacity:1;
+    }
 </style>
 
     <div id="filters">
-        <div class="filter">
+        <div class="filter <%= category==='All' ? 'clickFilter' : '' %> ">
+          <a href="/listings/Category/All">
+            <div><i class="fa-solid fa-border-all"></i></div>
+            <p>All</p>
+          </a>
+        </div>
+        <div class="filter <%= category==='Trending' ? 'clickFilter' : '' %> ">
+          <a href="/listings/Category/Trending">
             <div><i class="fa-solid fa-fire"></i></div>
             <p>Trending</p>
+          </a>
         </div>
         <div class="filter">
-            <div><i class="fa-solid fa-bed"></i></div>
-            <p>Rooms</p>
-        </div>
-        <div class="filter">
+          <a href="/listings/Category/Iconic Cities">
             <div><i class="fa-solid fa-city"></i></div>
             <p>Iconic Cities</p>
+          </a>
         </div>
         <div class="filter">
+          <a href="/listings/Category/Mountains">
             <div><i class="fa-solid fa-mountain"></i></div>
             <p>Mountains</p>
+          </a>
         </div>
         <div class="filter">
+          <a href="/listings/Category/Castles">
             <div><i class="fa-brands fa-fort-awesome"></i></div>
             <p>Castles</p>
+          </a>
         </div>
         <div class="filter">
+          <a href="/listings/Category/Amazing Pools">
             <div><i class="fa-solid fa-person-swimming"></i></div>
             <p>Amazing Pools</p>
+          </a>
         </div>
         <div class="filter">
+          <a href="/listings/Category/Camping">
             <div><i class="fa-solid fa-tent"></i></div>
             <p>Camping</p>
+          </a>
         </div>
         <div class="filter">
+          <a href="/listings/Category/Farms">
             <div><i class="fa-solid fa-cow"></i></div>
             <p>Farms</p>
+          </a>
         </div>
         <div class="filter">
+          <a href="/listings/Category/Arctic">
             <div><i class="fa-solid fa-igloo"></i></div>
             <p>Arctic</p>
+          </a>
         </div>
 
         <div class="tax-toggle">
@@ -108,7 +132,7 @@
         let priceToggle=document.getElementById("switchdanger");
         priceToggle.addEventListener("click",()=>{
             let taxInfo=document.getElementsByClassName("tax-info");
-            for(info of taxInfo){
+            for(let info of taxInfo){
                 if(info.style.display !== "inline"){
                     info.style.display = "inline";
                 }else{

@@ -89,3 +89,15 @@ module.exports.deleteListing = async (req, res) => {
   req.flash("success", "listing Deleted!");
   res.redirect("/listings");
 }
+
+module.exports.renderCategory = async(req, res) => {
+  const { cate } = req.params;
+  if (cate === "All" || cate === "Trending") {
+    const allListings = await Listing.find({});
+    res.render("listings/index.ejs", { allListings, category: cate });
+  } else {
+    const allListings = await Listing.find({ category: cate });
+    res.render("listings/category.ejs", { allListings, category: cate });
+  }
+  
+}

@@ -4,13 +4,6 @@
         <br>
         <form method="post" action="/listings/<%= listing._id %>?_method=PUT" data-bs-validate="valid" novalidate
             enctype="multipart/form-data">
-            <!-- Title:<input type="text" name="listing[title]" value="<%= listing.title %>"><br><br>
-        Description: <textarea type="text" name="listing[description]" rows="5" cols="30"><%= listing.description %></textarea><br><br>
-        Image: <input type="text" name="listing[image]" value="<%= listing.image %>"> <br><br>
-        Price: <input type="number" name="listing[price]" value="<%= listing.price %>"> <br><br>
-        Location: <input type="text" name="listing[location]" value="<%= listing.location %>"> <br><br>
-        Country: <input type="text" name="listing[country]" value="<%= listing.country %>"> <br> <br>
-        <button>Edit</button> -->
 
             <div class="row">
                 <div class="col-8 offset-2">
@@ -35,6 +28,18 @@
                         <label for="image" class="form-label">Upload New Image</label>
                         <input type="file" name="listing[image]" class="form-control"><br>
                     </div>
+                    <div>
+                      <label for="category" class="form-label">listing category:</label>
+                      <select name="listing[category]" id="category" class="form-control" required>
+                        <option value="Mountains" <%=listing.category==="Montains" ? "selected":"" %> >Mountains</option>
+                        <option value="Castles" <%=listing.category==="Castles" ? "selected":"" %>>Castles</option>
+                        <option value="Amazing Pools" <%=listing.category==="Amazing Pools" ? "selected":"" %>>Amazing Pools</option>
+                        <option value="Camping" <%=listing.category==="Camping" ? "selected":"" %>>Camping</option>
+                        <option value="Farms" <%=listing.category==="Farms" ? "selected":"" %>>Farms</option>
+                        <option value="Arctic" <%=listing.category==="Arctic" ? "selected":"" %>>Arctic</option>
+                        <option value="Iconic Cities" <%=listing.category==="Iconic Cities" ? "selected" :"" %>>Iconic Cities</option>
+                      </select>
+                    </div><br>
                     <div class="row">
                         <div class="md:col-4">
                             <label for="price" class="form-label">Price</label>

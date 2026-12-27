@@ -1,0 +1,153 @@
+<% layout('/layouts/boilerplate') %>
+  <style>
+    #filters {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .filter {
+      margin-top: 2rem;
+      margin-right: 3rem;
+      opacity: 0.8;
+      font-size: 0.8rem;
+      /* transition:transform 0.2 ease; */
+    }
+
+    .filter div {
+      text-align: center;
+    }
+
+    .filter:hover {
+      opacity: 1;
+      cursor: pointer;
+      transform: scale(1.1);
+    }
+
+    .tax-toggle {
+      display: flex;
+      flex-wrap: wrap;
+      border: 2px grey solid;
+      border-radius: 10px;
+      padding: 10px;
+      margin-top: 0.7rem;
+      margin-left: 0.8rem;
+    }
+
+    .tax-toggle div {
+      margin-right: 0.4rem;
+      border: none !important;
+    }
+
+    .tax-info {
+      display: none;
+    }
+
+    .filter a {
+      color: black;
+    }
+    .clickFilter{
+      transform: scale(1.1);
+      opacity:1;
+    }
+  </style>
+
+  <div id="filters">
+    <div class="filter <%= category==='All' ? 'clickFilter' : '' %> "  >
+      <a href="/listings/Category/All">
+        <div><i class="fa-solid fa-border-all"></i></div>
+        <p>All</p>
+      </a>
+    </div>
+    <div class="filter <%= category==='Trending' ? 'clickFilter' : '' %> ">
+      <a href="/listings/Category/Trending">
+        <div><i class="fa-solid fa-fire"></i></div>
+        <p>Trending</p>
+      </a>
+    </div>
+    <div class="filter <%= category==='Iconic Cities' ? 'clickFilter' : '' %> ">
+      <a href="/listings/Category/Iconic Cities">
+        <div><i class="fa-solid fa-city"></i></div>
+        <p>Iconic Cities</p>
+      </a>
+    </div>
+    <div class="filter <%= category==='Mountains' ? 'clickFilter' : '' %> ">
+      <a href="/listings/Category/Mountains">
+        <div><i class="fa-solid fa-mountain"></i></div>
+        <p>Mountains</p>
+      </a>
+    </div>
+    <div class="filter <%= category==='Castles' ? 'clickFilter' : '' %> ">
+      <a href="/listings/Category/Castles">
+        <div><i class="fa-brands fa-fort-awesome"></i></div>
+        <p>Castles</p>
+      </a>
+    </div>
+    <div class="filter <%= category==='Amazing Pools' ? 'clickFilter' : '' %> ">
+      <a href="/listings/Category/Amazing Pools">
+        <div><i class="fa-solid fa-person-swimming"></i></div>
+        <p>Amazing Pools</p>
+      </a>
+    </div>
+    <div class="filter <%= category==='Camping' ? 'clickFilter' : '' %> ">
+      <a href="/listings/Category/Camping">
+        <div><i class="fa-solid fa-tent"></i></div>
+        <p>Camping</p>
+      </a>
+    </div>
+    <div class="filter <%= category==='Farms' ? 'clickFilter' : '' %> ">
+      <a href="/listings/Category/Farms">
+        <div><i class="fa-solid fa-cow"></i></div>
+        <p>Farms</p>
+      </a>
+    </div>
+    <div class="filter <%= category==='Arctic' ? 'clickFilter' : '' %> ">
+      <a href="/listings/Category/Arctic">
+        <div><i class="fa-solid fa-igloo"></i></div>
+        <p>Arctic</p>
+      </a>
+    </div>
+
+    <div class="tax-toggle">
+      <div class="switch sm theme-danger">
+        <input type="checkbox" value="" id="switchdanger" role="switch" switch>
+      </div>
+      <label for="switchdanger">Diplay total after taxes</label>
+    </div>
+
+  </div>
+
+  <div class="row lg:row-cols-3 md:row-cols-2 sm:row-cols-1 mt-3 mb-5">
+    <% for(listing of allListings) { %>
+      <a href="/listings/<%= listing._id %>" class="listing-link">
+        <div class="card bg-white col listing-card">
+          <img src="<%=listing.image.url%>" class="card-img-top" alt="listing_image" style="height: 20rem;">
+          <div class="card-img-overlay"></div>
+          <div class="card-body listing-card-body">
+            <p class="card-text">
+              <b>
+                <%= listing.title %>
+              </b><br>
+              &#8377; <%= listing.price.toLocaleString("en-IN")%> / night
+                <i class="tax-info"> &nbsp; &nbsp; &nbsp; &nbsp;+18% GST</i>
+            </p>
+          </div>
+        </div>
+      </a>
+      <% } %>
+  </div>
+
+  <script>
+    let priceToggle = document.getElementById("switchdanger");
+    priceToggle.addEventListener("click", () => {
+      let taxInfo = document.getElementsByClassName("tax-info");
+      for (let info of taxInfo) {
+        if (info.style.display !== "inline") {
+          info.style.display = "inline";
+        } else {
+          info.style.display = "none";
+        }
+      }
+    })
+
+  </script>
